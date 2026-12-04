@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SmartHire — AI-Powered Fresher Recruitment & Skill Assessment Platform
 
 SmartHire is a modular, full-stack SaaS platform connecting fresh graduates (**Freshers**) with **HR / Recruiters** using evidence-based resume parsing, transparent skill-gap analysis, explainable candidate ranking, and AI-guided career roadmaps.
@@ -127,3 +128,7 @@ Because Phase 1 uses isolated Flask Blueprints, a decoupled `db/connection.py` l
 2. **Resume Upload (PDF & DOCX):** Implement `POST /api/resumes/upload` in `backend/app/modules/resumes/routes.py` using `pypdf` and `python-docx`, persisting metadata in the existing `resumes` table and updating `fresher_profiles.profile_completion`.
 3. **Job Applications:** Add `applications/routes.py` writing to the existing `applications` table (which already enforces `UNIQUE(job_opening_id, fresher_user_id)`).
 4. **Frontend Integration:** Replace `ModuleRoadmapPage` routes in `frontend/src/App.jsx` with full feature pages under `src/modules/companies/`, `src/modules/jobs/`, and `src/modules/resume/` while reusing `DashboardShell`, `ToastContext`, and `apiClient.js`.
+=======
+# SmartHire
+AI-Powered Recruitment Platform
+>>>>>>> 0326c922d5065b8a9e6e7f735ea5f78eb3a8f13e
