@@ -1,4 +1,7 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://smarthire-dyzs.onrender.com'
+).replace(/\/$/, '');
 
 const TOKEN_STORAGE_KEY = 'smarthire_token';
 
