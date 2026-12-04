@@ -1,2 +1,9 @@
-# SmartHire
-AI-Powered Recruitment Platform
+<<<<<<< HEAD
+
+Your local README content
+
+=======
+
+GitHub README content
+
+>>>>>>> origin/main
