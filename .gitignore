@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Environment & Secrets
+.env
+.env.local
+
+# Uploads & Logs
+uploads/
+logs/
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Frontend cache
+frontend/.vite/
