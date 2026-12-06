@@ -26,7 +26,7 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
         """
         
         SELECT
-            c.id, c.name, c.industry, c.description, c.headquarters,
+            c.id, c.name, c.industry, c.description, c.headquarters_location,,
             c.company_size, c.is_verified, c.is_demo,
             COALESCE(
                 (
@@ -64,7 +64,6 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
     for job in available_jobs:
         job["is_demo"] = bool(job["is_demo"])
 
-    
 
     for job in available_jobs:
         job["is_demo"] = bool(job["is_demo"])
