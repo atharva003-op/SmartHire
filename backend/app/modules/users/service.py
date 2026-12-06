@@ -30,7 +30,7 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
             c.name,
             c.industry,
             c.description,
-            c.headquarters,
+            c.headquarters_location AS headquarters,
             c.company_size,
             c.is_verified,
             c.is_demo,
