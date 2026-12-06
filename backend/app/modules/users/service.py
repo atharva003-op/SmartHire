@@ -23,7 +23,6 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
 
     preferred_domain_id = profile.get("preferred_domain_id") if profile else None
 
-
     recommended_companies = query_all(
         """
         SELECT
@@ -35,22 +34,23 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
             c.company_size,
             c.is_verified,
             c.is_demo,
-            COALESCE(
-                (
-                    SELECT MAX(j.domain_id = %s)
+            CASE
+                WHEN EXISTS (
+                    SELECT 1
                     FROM job_openings j
                     WHERE j.company_id = c.id
+                    AND j.domain_id = %s
                     AND j.status = 'open'
-                ),
-                0
-            ) AS preferred_match
+                )
+                THEN 1
+                ELSE 0
+            END AS preferred_match
         FROM companies c
         ORDER BY preferred_match DESC, c.id ASC
         LIMIT 6
         """,
         (preferred_domain_id or 0,),
     )
-
     
     for comp in recommended_companies:
         comp["is_verified"] = bool(comp["is_verified"])
