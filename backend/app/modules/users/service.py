@@ -24,12 +24,22 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
     preferred_domain_id = profile.get("preferred_domain_id") if profile else None
     recommended_companies = query_all(
         """
-        SELECT DISTINCT c.id, c.name, c.industry, c.description, c.headquarters_location,
-               c.company_size, c.is_verified, c.is_demo
+        
+        SELECT
+            c.id, c.name, c.industry, c.description, c.headquarters,
+            c.company_size, c.is_verified, c.is_demo,
+            COALESCE(
+                (
+                    SELECT MAX(j.domain_id = %s)
+                    FROM job_openings j
+                    WHERE j.company_id = c.id
+                    AND j.status = 'open'
+                ), 0
+            ) AS preferred_match
         FROM companies c
-        LEFT JOIN job_openings j ON j.company_id = c.id AND j.status = 'open'
-        ORDER BY (j.domain_id = %s) DESC, c.id ASC
+        ORDER BY preferred_match DESC, c.id ASC
         LIMIT 6
+
         """,
         (preferred_domain_id or 0,),
     )
@@ -46,7 +56,7 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
         JOIN companies c ON c.id = j.company_id
         JOIN job_domains jd ON jd.id = j.domain_id
         WHERE j.status = 'open'
-        ORDER BY (j.domain_id = %s) DESC, j.created_at DESC
+        ORDER BY j.created_at DESC
         LIMIT 6
         """,
         (preferred_domain_id or 0,),
