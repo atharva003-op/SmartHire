@@ -47,20 +47,25 @@ def get_fresher_dashboard_data(user_id: int) -> dict[str, Any]:
         comp["is_verified"] = bool(comp["is_verified"])
         comp["is_demo"] = bool(comp["is_demo"])
 
+
     available_jobs = query_all(
         """
         SELECT j.id, j.title, j.location, j.work_mode, j.experience_requirement,
-               j.salary_min, j.salary_max, j.salary_currency, j.application_deadline,
-               j.is_demo, c.name AS company_name, jd.name AS domain_name
+            j.salary_min, j.salary_max, j.salary_currency, j.application_deadline,
+            j.is_demo, c.name AS company_name, jd.name AS domain_name
         FROM job_openings j
         JOIN companies c ON c.id = j.company_id
         JOIN job_domains jd ON jd.id = j.domain_id
         WHERE j.status = 'open'
         ORDER BY j.created_at DESC
         LIMIT 6
-        """,
-        (preferred_domain_id or 0,),
+        """
     )
+    for job in available_jobs:
+        job["is_demo"] = bool(job["is_demo"])
+
+    
+
     for job in available_jobs:
         job["is_demo"] = bool(job["is_demo"])
 
