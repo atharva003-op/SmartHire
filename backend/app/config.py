@@ -1,3 +1,4 @@
+
 """Application configuration loaded strictly from environment variables."""
 
 import os
@@ -17,7 +18,7 @@ class Config:
     FLASK_ENV = os.getenv("FLASK_ENV", "development")
     TESTING = False
 
-    # Never hardcode production secrets; generate ephemeral dev secret only if missing in dev
+    # Application security
     SECRET_KEY = os.getenv("APP_SECRET_KEY") or (
         secrets.token_hex(32) if FLASK_ENV != "production" else ""
     )
@@ -51,9 +52,17 @@ class Config:
     SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
     SMTP_FROM_EMAIL = os.getenv("SMTP_FROM_EMAIL", "noreply@smarthire.local")
 
-    # Upload settings (Phase 2)
-    UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", str(BASE_DIR / "uploads" / "resumes"))
+    # Resume Upload Settings
+    UPLOAD_FOLDER = os.getenv(
+        "UPLOAD_FOLDER", str(BASE_DIR / "uploads" / "resumes")
+    )
     MAX_RESUME_SIZE_MB = int(os.getenv("MAX_RESUME_SIZE_MB", "5"))
+
+    # Cloudinary Storage (Phase 2)
+    CLOUDINARY_CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME", "")
+    CLOUDINARY_API_KEY = os.getenv("CLOUDINARY_API_KEY", "")
+    CLOUDINARY_API_SECRET = os.getenv("CLOUDINARY_API_SECRET", "")
+    CLOUDINARY_FOLDER = os.getenv("CLOUDINARY_FOLDER", "smarthire/resumes")
 
 
 class TestingConfig(Config):

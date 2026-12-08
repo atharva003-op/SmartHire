@@ -49,3 +49,18 @@ export async function apiRequest(path, options = {}) {
 
   return payload?.data ?? payload;
 }
+
+
+export async function apiDownload(path) {
+  const token = getStoredToken();
+
+  const response = await fetch(`${API_BASE}${path}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+
+  if (!response.ok) {
+    throw new ApiError('Unable to download resume.', response.status);
+  }
+
+  return response.blob();
+}

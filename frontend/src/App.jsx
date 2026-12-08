@@ -1,3 +1,4 @@
+import { ResumeUploadPage } from './modules/fresher/ResumeUploadPage';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './modules/auth/AuthContext';
 import { ProtectedRoute } from './modules/auth/ProtectedRoute';
@@ -14,7 +15,6 @@ import { CompaniesPage } from './modules/companies/CompaniesPage';
 import { JobsPage } from './modules/jobs/JobsPage';
 import { NotificationsPage } from './modules/notifications/NotificationsPage';
 import { ModuleRoadmapPage } from './components/ui/ModuleRoadmapPage';
-import { resumeService } from './services/resumeService';
 import { aiService } from './services/aiService';
 import { interviewService } from './services/interviewService';
 
@@ -63,24 +63,16 @@ export function App() {
                 </ProtectedRoute>
               }
             />
+            
             <Route
               path="/fresher/resume"
               element={
                 <ProtectedRoute allowedRoles={['fresher']}>
-                  <ModuleRoadmapPage
-                    title="Resume Upload & Parsing"
-                    subtitle="Upload PDF or DOCX resumes for evidence-based technical skill extraction."
-                    phase="Phase 2 & Phase 3"
-                    statusLoader={resumeService.getStatus}
-                    features={[
-                      'PDF & DOCX validation and secure file storage',
-                      'Resume text extraction and structured section parsing',
-                      'Evidence-backed extraction of languages, frameworks, projects, and certifications',
-                    ]}
-                  />
+                  <ResumeUploadPage />
                 </ProtectedRoute>
               }
             />
+
             <Route
               path="/fresher/skill-analysis"
               element={
